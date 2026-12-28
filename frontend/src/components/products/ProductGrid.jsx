@@ -1,4 +1,5 @@
 import React from 'react';
+import siteImage from '../../utils/siteImage';
 import { motion } from 'framer-motion';
 import { sectionReveal, fadeUp, viewportOnce, staggerContainer } from '../../utils/motionVariants';
 
@@ -37,10 +38,10 @@ const ProductGrid = ({ products }) => {
           variants={sectionReveal}
         >
           <div className="col-span-12 lg:col-span-8 group relative overflow-hidden rounded-[48px] h-[450px] md:h-[700px] shadow-lg">
-            <img
+            <img loading="lazy" decoding="async"
               alt={sawdust.title}
               className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-              src={sawdust.image}
+              src={siteImage(sawdust.image)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/20 to-transparent" />
             <div className="absolute bottom-0 left-0 p-8 md:p-12 text-white">
@@ -175,9 +176,9 @@ const ProductGrid = ({ products }) => {
             variants={sectionReveal}
           >
             <div className="relative h-full min-h-[350px] rounded-[48px] overflow-hidden group shadow-lg">
-              <img
+              <img loading="lazy" decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                src={briquettes.image}
+                src={siteImage(briquettes.image)}
                 alt={briquettes.title}
               />
               <div className="absolute inset-0 bg-primary/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
@@ -288,7 +289,7 @@ const ProductGrid = ({ products }) => {
             viewport={viewportOnce}
             variants={sectionReveal}
           >
-            <img
+            <img loading="lazy" decoding="async"
               className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnuh5Uz8Fz5OPbI5DFz7c7oqu0bKEXaNTZ3MYuwputhkxqgTiQTFtK6ucVjLOCYi-dEiaT-S2LyXZGfKaa3oZmo1JY2Y8z_tHvq41_ggBSiJyWEJNHIx5dgVDQiqyVMEZL-qlQP5wEJ5JC6Bb3dT0PJAccaiZqQYVwEGyKFFWJnslayVa00BzFhZq-xS0sgJz3uxrjIsa8pNZWK-YzSTiS8EBui6_y68NvsgUchNiVgksnxAXJ9JgHZ35z9MXBFEKMloLR9m_rOa8"
               alt="Assorted pellets geometric layout"

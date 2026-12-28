@@ -50,7 +50,7 @@ const MissionVisionSection = ({ purpose, vision, mission }) => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="md:col-span-7 h-[300px] md:h-[600px] rounded-[48px] overflow-hidden"
         >
-          <img
+          <img loading="lazy" decoding="async"
             className="w-full h-full object-cover"
             src={purpose.sideImage}
             alt={purpose.title}

@@ -18,7 +18,7 @@ const SustainabilitySection = ({ sustainability }) => {
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="md:w-1/2 overflow-hidden rounded-[48px] cursor-pointer"
           >
-            <img
+            <img loading="lazy" decoding="async"
               className="rounded-[48px] shadow-2xl w-full"
               src={sustainability.image}
               alt={sustainability.title}

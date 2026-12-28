@@ -1,4 +1,5 @@
 import React from 'react';
+import siteImage from '../../utils/siteImage';
 import { motion } from 'framer-motion';
 
 const IndustriesHero = ({ config = {} }) => {
@@ -29,7 +30,7 @@ const IndustriesHero = ({ config = {} }) => {
       <div className="max-w-container-max-width mx-auto px-grid-margin-desktop">
         <div className="grid grid-cols-12 gap-grid-gutter items-end">
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="col-span-12 lg:col-span-7"
@@ -44,7 +45,7 @@ const IndustriesHero = ({ config = {} }) => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="col-span-12 lg:col-span-5 flex justify-end mt-10 lg:mt-0"
@@ -53,7 +54,8 @@ const IndustriesHero = ({ config = {} }) => {
               <img 
                 alt="Global Industries Powered by Biomass" 
                 className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100" 
-                src={bgImage}
+                src={siteImage(bgImage)}
+          fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
             </div>

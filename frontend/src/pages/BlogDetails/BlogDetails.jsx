@@ -14,9 +14,15 @@ const formatDate = (dateStr) => {
 };
 
 const ArticleSkeleton = () => (
-  <div className="max-w-4xl mx-auto px-6 animate-pulse">
-    <div className="h-4 w-32 bg-surface-container rounded mb-10" />
-    <div className="h-6 w-24 bg-surface-container rounded mb-6" />
+  <div className="max-w-4xl mx-auto px-6">
+    <Link
+      to="/blogs"
+      className="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary font-label-caps text-xs uppercase tracking-widest mb-10"
+    >
+      <span className="material-symbols-outlined text-sm">arrow_back</span>
+      Back to Newsroom
+    </Link>
+    <div className="h-6 w-24 bg-surface-container rounded mb-6 animate-pulse" />
     <div className="h-12 w-full bg-surface-container rounded mb-4" />
     <div className="h-12 w-3/4 bg-surface-container rounded mb-10" />
     <div className="w-full aspect-[21/9] rounded-[32px] bg-surface-container mb-12" />
@@ -104,7 +110,7 @@ const BlogDetails = () => {
 
         {/* Title */}
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary leading-tight mb-8"

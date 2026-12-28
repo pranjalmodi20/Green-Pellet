@@ -1,4 +1,5 @@
 import React from 'react';
+import siteImage from '../../utils/siteImage';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
@@ -101,9 +102,9 @@ const IndustryGrid = ({ industries = [] }) => {
           className="col-span-12 lg:col-span-5 flex flex-col"
         >
           <div className="relative rounded-[48px] overflow-hidden flex-1 min-h-[300px] lg:min-h-[450px] group">
-            <img 
+            <img loading="lazy" decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-              src={pharmaInd.featuredImage || pharmaInd.image || fallbackImages.pharma}
+              src={siteImage(pharmaInd.featuredImage || pharmaInd.image || fallbackImages.pharma)}
               alt={pharmaInd.title || 'Pharmaceutical'}
             />
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
@@ -169,9 +170,9 @@ const IndustryGrid = ({ industries = [] }) => {
           transition={{ duration: 0.8 }}
           className="col-span-12 lg:col-span-4 group relative rounded-[48px] overflow-hidden h-[700px] cursor-pointer"
         >
-          <img 
+          <img loading="lazy" decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-            src={coatingInd.featuredImage || coatingInd.image || fallbackImages.coating}
+            src={siteImage(coatingInd.featuredImage || coatingInd.image || fallbackImages.coating)}
             alt={coatingInd.title || 'Coating & Paints'}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent"></div>
@@ -198,9 +199,9 @@ const IndustryGrid = ({ industries = [] }) => {
         >
           {/* FMCG Banner */}
           <div className="relative rounded-[48px] overflow-hidden flex-1 min-h-[350px] group">
-            <img 
+            <img loading="lazy" decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-              src={fmcgInd.featuredImage || fmcgInd.image || fallbackImages.fmcg}
+              src={siteImage(fmcgInd.featuredImage || fmcgInd.image || fallbackImages.fmcg)}
               alt={fmcgInd.title || 'FMCG Leaders'}
             />
             <div className="absolute inset-0 bg-black/30 flex items-center px-16">
@@ -234,7 +235,7 @@ const IndustryGrid = ({ industries = [] }) => {
               </p>
               <div className="flex items-center gap-4 mt-6">
                 {fmcgInd.quoteAvatar ? (
-                  <img src={fmcgInd.quoteAvatar} className="w-10 h-10 rounded-full object-cover border border-white/20" alt="COO" />
+                  <img loading="lazy" decoding="async" src={siteImage(fmcgInd.quoteAvatar)} className="w-10 h-10 rounded-full object-cover border border-white/20" alt="COO" />
                 ) : (
                   <div className="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-primary text-xs">COO</div>
                 )}

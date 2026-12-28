@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import ContactHero from '../../components/contact/ContactHero';
 import ContactInfo from '../../components/contact/ContactInfo';
 import ContactForm from '../../components/contact/ContactForm';
 import MapSection from '../../components/contact/MapSection';
 import ExpertServices from '../../components/contact/ExpertServices';
-import { fetchContactPage } from '../../services/contactService';
+import usePublicData from '../../hooks/usePublicData';
 
 const DEFAULT_CONTACT_DATA = {
   hero: {
@@ -64,44 +64,8 @@ const DEFAULT_CONTACT_DATA = {
 };
 
 const Contact = () => {
-  const [contactData, setContactData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const loadContactPage = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchContactPage();
-      if (!data || Object.keys(data).length === 0) {
-        throw new Error('Empty configuration');
-      }
-      setContactData(data);
-    } catch (err) {
-      console.error('Failed to load contact page:', err);
-      setContactData(DEFAULT_CONTACT_DATA);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadContactPage();
-  }, [loadContactPage]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="text-center space-y-6">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-          </div>
-          <p className="font-body-md text-on-surface-variant">Loading Contact Page...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const displayData = contactData || DEFAULT_CONTACT_DATA;
+  const { data: contactData } = usePublicData('/contact/page');
+  const displayData = contactData && Object.keys(contactData).length ? contactData : DEFAULT_CONTACT_DATA;
 
   return (
     <div className="w-full">
@@ -124,7 +88,7 @@ const Contact = () => {
         {/* Background Decorative Image (Asymmetric Storytelling) */}
         {displayData.bgImage && (
           <div className="absolute -bottom-24 -left-32 w-2/3 h-[500px] -z-10 rounded-[120px] overflow-hidden opacity-50">
-            <img
+            <img loading="lazy" decoding="async"
               className="w-full h-full object-cover"
               src={displayData.bgImage}
               alt="Decorative enterprise background"

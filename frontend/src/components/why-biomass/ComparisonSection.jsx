@@ -128,7 +128,7 @@ const ComparisonSection = ({ comparison, costComparison, carbonNeutral, fuelQual
               className="md:col-span-2 bg-white p-8 md:p-12 rounded-[48px] relative overflow-hidden group min-h-[280px]"
             >
               <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity duration-500 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                   className="w-full h-full object-cover"
                   src={reliability.bgImage}
                   alt="Proprietary control room and supply chain monitors background"

@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteLink from '../layout/RouteLink';
 import { motion } from 'framer-motion';
 import { sectionReveal, viewportOnce } from '../../utils/motionVariants';
 
@@ -29,18 +30,18 @@ const WhyBiomassCTA = ({ cta }) => {
             {subtitle}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <a
+            <RouteLink
               className="bg-tertiary-container text-on-tertiary-container px-8 md:px-12 py-4 md:py-5 rounded-full font-label-caps hover:bg-tertiary-fixed transition-all text-base md:text-lg text-center"
               href={primaryCtaLink}
             >
               {primaryCtaText}
-            </a>
-            <a
+            </RouteLink>
+            <RouteLink
               className="border border-white/30 text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-label-caps hover:bg-white/10 transition-all text-base md:text-lg text-center"
               href={secondaryCtaLink}
             >
               {secondaryCtaText}
-            </a>
+            </RouteLink>
           </div>
         </div>
       </motion.div>

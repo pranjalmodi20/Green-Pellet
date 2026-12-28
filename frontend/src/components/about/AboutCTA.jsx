@@ -1,4 +1,5 @@
 import React from 'react';
+import LazyBackground from '../common/LazyBackground';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fadeUp, viewportOnce } from '../../utils/motionVariants';
@@ -34,10 +35,8 @@ const AboutCTA = ({ cta }) => {
   return (
     <section className="relative min-h-[80vh] flex items-center overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div
-          className="w-full h-full bg-cover bg-center parallax-bg"
-          style={{ backgroundImage: `url('${bgImage}')` }}
-        />
+        <LazyBackground
+          className="w-full h-full bg-cover bg-center parallax-bg" src={bgImage} />
         <div className="absolute inset-0 bg-primary/60 backdrop-blur-sm" />
       </div>
       <div className="relative z-10 max-w-container-max-width mx-auto px-grid-margin-desktop text-center w-full">

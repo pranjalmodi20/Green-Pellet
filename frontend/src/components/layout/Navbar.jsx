@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import RouteLink from './RouteLink';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,18 +20,18 @@ const Navbar = () => {
     <>
       <nav className="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
         <div className="flex justify-between items-center max-w-container-max-width mx-auto px-grid-margin-desktop py-6">
-          <Link to="/" className="flex items-center space-x-3 font-headline-lg text-[21px] md:text-[42px] text-primary dark:text-primary-fixed tracking-tighter">
-            <img src="/images/logo.png" alt="Green Pellets India Logo" className="h-12 w-auto" />
+          <RouteLink to="/" className="flex items-center space-x-3 font-headline-lg text-[21px] md:text-[42px] text-primary dark:text-primary-fixed tracking-tighter">
+            <img src="/images/logo.webp" width="131" height="144" alt="Green Pellets India Logo" className="h-12 w-auto" />
             <span>Green Pellets India</span>
-          </Link>
+          </RouteLink>
           <div className="hidden md:flex space-x-8">
-            <Link className={linkClass('/')} to="/">Home</Link>
-            <Link className={linkClass('/about')} to="/about">About Us</Link>
-            <Link className={linkClass('/why-biomass')} to="/why-biomass">Why Biomass</Link>
-            <Link className={linkClass('/products')} to="/products">Our Products</Link>
-            <Link className={linkClass('/industries')} to="/industries">Industries</Link>
-            <Link className={linkClass('/blogs')} to="/blogs">Blogs</Link>
-            <Link className={linkClass('/contact')} to="/contact">Contact</Link>
+            <RouteLink className={linkClass('/')} to="/">Home</RouteLink>
+            <RouteLink className={linkClass('/about')} to="/about">About Us</RouteLink>
+            <RouteLink className={linkClass('/why-biomass')} to="/why-biomass">Why Biomass</RouteLink>
+            <RouteLink className={linkClass('/products')} to="/products">Our Products</RouteLink>
+            <RouteLink className={linkClass('/industries')} to="/industries">Industries</RouteLink>
+            <RouteLink className={linkClass('/blogs')} to="/blogs">Blogs</RouteLink>
+            <RouteLink className={linkClass('/contact')} to="/contact">Contact</RouteLink>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -49,13 +50,13 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div className="fixed inset-x-0 top-[80px] bg-surface/95 backdrop-blur-xl border-b border-outline-variant/30 shadow-2xl z-40 md:hidden p-6">
           <div className="flex flex-col space-y-4">
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/')} to="/">Home</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/about')} to="/about">About Us</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/why-biomass')} to="/why-biomass">Why Biomass</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/products')} to="/products">Our Products</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/industries')} to="/industries">Industries</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/blogs')} to="/blogs">Blogs</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/contact')} to="/contact">Contact</Link>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/')} to="/">Home</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/about')} to="/about">About Us</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/why-biomass')} to="/why-biomass">Why Biomass</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/products')} to="/products">Our Products</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/industries')} to="/industries">Industries</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/blogs')} to="/blogs">Blogs</RouteLink>
+            <RouteLink onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/contact')} to="/contact">Contact</RouteLink>
             <button className="w-full bg-primary text-on-primary py-4 rounded-full font-label-caps text-label-caps tracking-wider transition-all uppercase mt-4">
               Call Now
             </button>

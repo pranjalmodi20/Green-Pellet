@@ -17,7 +17,7 @@ const CrisisSection = ({ config = {} }) => {
         <div className="grid grid-cols-12 gap-grid-gutter items-center">
           <div className="col-span-12 lg:col-span-5 order-2 lg:order-1">
             <div className="rounded-[48px] overflow-hidden aspect-[4/5] relative">
-              <img 
+              <img loading="lazy" decoding="async"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" 
                 src={image} 
                 alt="Crisis illustration"

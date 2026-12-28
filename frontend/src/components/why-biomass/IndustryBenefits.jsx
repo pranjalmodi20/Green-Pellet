@@ -50,7 +50,7 @@ const IndustryBenefits = ({ industries }) => {
                     {/* Image Left */}
                     <div className="col-span-12 md:col-span-7">
                       <div className="rounded-[48px] overflow-hidden aspect-video shadow-xl relative group">
-                        <img
+                        <img loading="lazy" decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                           src={item.image}
                           alt={item.imageLabel}
@@ -111,7 +111,7 @@ const IndustryBenefits = ({ industries }) => {
                     {/* Image Right (Mobile order 1) */}
                     <div className="col-span-12 md:col-span-7 md:col-start-6 order-1 md:order-2">
                       <div className="rounded-[48px] overflow-hidden aspect-video shadow-xl relative group">
-                        <img
+                        <img loading="lazy" decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                           src={item.image}
                           alt={item.imageLabel}

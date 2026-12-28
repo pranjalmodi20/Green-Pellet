@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import IndustriesHero from '../../components/industries/IndustriesHero';
 import IndustryGrid from '../../components/industries/IndustryGrid';
 import DetailedSectors from '../../components/industries/DetailedSectors';
 import IndustriesCTA from '../../components/industries/IndustriesCTA';
-import { fetchIndustriesConfig, fetchIndustries } from '../../services/industryService';
+import usePublicData from '../../hooks/usePublicData';
 
 const DEFAULT_INDUSTRIES_CONFIG = {
   hero: {
@@ -49,48 +49,9 @@ const DEFAULT_INDUSTRIES_CONFIG = {
 };
 
 const Industries = () => {
-  const [config, setConfig] = useState(null);
-  const [industries, setIndustries] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadPageData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const [configData, industriesData] = await Promise.all([
-        fetchIndustriesConfig(),
-        fetchIndustries()
-      ]);
-      setConfig(configData);
-      // Filter out bento types from the homepage to prevent overlap
-      const filteredIndustries = industriesData.filter(ind => !ind.type);
-      setIndustries(filteredIndustries);
-    } catch (err) {
-      console.error('Failed to load Industries page data:', err);
-      setConfig(DEFAULT_INDUSTRIES_CONFIG);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadPageData();
-  }, [loadPageData]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="text-center space-y-6">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-          </div>
-          <p className="font-body-md text-on-surface-variant font-bold">Loading Industries Experience...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const displayConfig = config || DEFAULT_INDUSTRIES_CONFIG;
+  const { data: config } = usePublicData('/industries/config');
+  const { data: industries } = usePublicData('/industries');
+  const displayConfig = config && Object.keys(config).length ? config : DEFAULT_INDUSTRIES_CONFIG;
 
   return (
     <div className="w-full">
@@ -99,7 +60,7 @@ const Industries = () => {
       <IndustriesHero config={displayConfig} />
 
       {/* Main Bento Grid */}
-      <IndustryGrid industries={industries} />
+      <IndustryGrid industries={industries?.filter(industry => !industry.type)} />
 
       {/* Bottom detailed sectors list */}
       <DetailedSectors config={displayConfig} />

@@ -1,55 +1,27 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { Suspense } from 'react';
+import { Outlet, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import Home from './pages/Home/Home';
-import About from './pages/About/About';
-import AboutEditor from './pages/Admin/AdminAbout/AboutEditor';
-import WhyBiomass from './pages/WhyBiomass/WhyBiomass';
-import WhyBiomassEditor from './pages/Admin/AdminWhyBiomass/WhyBiomassEditor';
-import Products from './pages/Products/Products';
-import ProductEditor from './pages/Admin/AdminProducts/ProductEditor';
-import Industries from './pages/Industries/Industries';
-import IndustriesEditor from './pages/Admin/AdminIndustries/IndustriesEditor';
-import Blogs from './pages/Blogs/Blogs';
-import BlogDetails from './pages/BlogDetails/BlogDetails';
-import BlogEditor from './pages/Admin/AdminBlog/BlogEditor';
-import Contact from './pages/Contact/Contact';
-import ContactEditor from './pages/Admin/AdminContact/ContactEditor';
-import ContactSubmissions from './pages/Admin/AdminContact/ContactSubmissions';
+import { adminRoutes, publicRoutes } from './routes/siteRoutes';
 
-
-function App() {
-  return (
-    <Router>
-      <Routes>
-        <Route path="/admin/about" element={<AboutEditor />} />
-        <Route path="/admin/why-biomass" element={<WhyBiomassEditor />} />
-        <Route path="/admin/products" element={<ProductEditor />} />
-        <Route path="/admin/industries" element={<IndustriesEditor />} />
-        <Route path="/admin/blogs" element={<BlogEditor />} />
-        <Route path="/admin/contact" element={<ContactEditor />} />
-        <Route path="/admin/contact/submissions" element={<ContactSubmissions />} />
-        <Route
-          path="/*"
-          element={
-            <Layout>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/why-biomass" element={<WhyBiomass />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/industries" element={<Industries />} />
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/blogs/:slug" element={<BlogDetails />} />
-                <Route path="/contact" element={<Contact />} />
-              </Routes>
-            </Layout>
-          }
-        />
-
-      </Routes>
-    </Router>
-  );
+function RoutePage({ entry }) {
+  const Page = entry.Component || entry.Lazy;
+  return <Page />;
 }
 
-export default App;
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Suspense fallback={null}><Outlet /></Suspense>}>
+        {adminRoutes.map(entry => (
+          <Route key={entry.path} path={entry.path} element={<RoutePage entry={entry} />} />
+        ))}
+      </Route>
+      <Route element={<Layout><Suspense fallback={null}><Outlet /></Suspense></Layout>}>
+        {publicRoutes.map(entry => (
+          <Route key={entry.path} path={entry.path} element={<RoutePage entry={entry} />} />
+        ))}
+        <Route path="*" element={null} />
+      </Route>
+    </Routes>
+  );
+}

@@ -1,6 +1,8 @@
 import React from 'react';
+import siteImage from '../../utils/siteImage';
+import RouteLink from '../layout/RouteLink';
 import { motion } from 'framer-motion';
-import { fadeUp, staggerContainer, sectionReveal } from '../../utils/motionVariants';
+import { heroEnter, heroStagger, heroReveal } from '../../utils/motionVariants';
 
 const ProductsHero = ({ config }) => {
   if (!config) return null;
@@ -14,59 +16,60 @@ const ProductsHero = ({ config }) => {
         {/* Left text column */}
         <motion.div
           className="col-span-12 md:col-span-6 lg:col-span-5"
-          initial="hidden"
+          initial="enter"
           animate="visible"
-          variants={staggerContainer}
+          variants={heroStagger}
         >
           <motion.span
-            variants={fadeUp}
+            variants={heroEnter}
             transition={{ duration: 0.8 }}
             className="font-label-caps text-label-caps text-primary tracking-[0.2em] mb-4 block uppercase"
           >
             {badge}
           </motion.span>
           <motion.h1
-            variants={fadeUp}
+            variants={heroEnter}
             transition={{ duration: 0.8 }}
             className="font-display-xl text-display-xl-mobile md:text-5xl lg:text-[64px] mb-8 leading-tight font-black text-primary"
           >
             {title}
           </motion.h1>
           <motion.p
-            variants={fadeUp}
+            variants={heroEnter}
             transition={{ duration: 0.8 }}
             className="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg leading-relaxed"
           >
             {subtitle}
           </motion.p>
-          <motion.div variants={fadeUp} transition={{ duration: 0.8 }} className="flex flex-wrap gap-4">
-            <a
+          <motion.div variants={heroEnter} transition={{ duration: 0.8 }} className="flex flex-wrap gap-4">
+            <RouteLink
               href={button1Link}
               className="bg-primary text-on-primary px-8 md:px-10 py-4 md:py-5 rounded-full font-label-caps text-label-caps hover:bg-tertiary-container hover:text-on-tertiary-container transition-all text-center"
             >
               {button1Text}
-            </a>
-            <a
+            </RouteLink>
+            <RouteLink
               href={button2Link}
               className="border border-outline px-8 md:px-10 py-4 md:py-5 rounded-full font-label-caps text-label-caps hover:bg-surface-variant transition-all text-center"
             >
               {button2Text}
-            </a>
+            </RouteLink>
           </motion.div>
         </motion.div>
 
         {/* Right image/badge column */}
         <motion.div
           className="col-span-12 md:col-span-6 lg:col-span-7 relative h-[450px] md:h-[600px] mt-8 md:mt-0"
-          initial="hidden"
+          initial="enter"
           animate="visible"
-          variants={sectionReveal}
+          variants={heroReveal}
         >
           <div className="absolute inset-0 bg-primary-container rounded-[48px] overflow-hidden shadow-2xl">
             <img
               alt="Product Showcase"
               className="w-full h-full object-cover mix-blend-overlay opacity-65"
-              src={bgImage}
+              src={siteImage(bgImage)}
+          fetchPriority="high"
             />
           </div>
           <div className="absolute -bottom-6 md:-bottom-8 left-4 md:-left-8 glass-card p-6 md:p-8 rounded-[32px] max-w-[90%] md:max-w-sm shadow-2xl z-10">

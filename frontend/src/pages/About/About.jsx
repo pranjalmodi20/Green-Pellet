@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import AboutHero from '../../components/about/AboutHero';
 import MissionVisionSection from '../../components/about/MissionVisionSection';
 import JourneyTimeline from '../../components/about/JourneyTimeline';
@@ -6,7 +6,7 @@ import LeadershipSection from '../../components/about/LeadershipSection';
 import SustainabilitySection from '../../components/about/SustainabilitySection';
 import AchievementsSection from '../../components/about/AchievementsSection';
 import AboutCTA from '../../components/about/AboutCTA';
-import { fetchAboutPage } from '../../services/aboutService';
+import usePublicData from '../../hooks/usePublicData';
 
 const DEFAULT_ABOUT_DATA = {
   hero: {
@@ -122,44 +122,8 @@ const DEFAULT_ABOUT_DATA = {
 };
 
 const About = () => {
-  const [aboutData, setAboutData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const loadAbout = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchAboutPage();
-      if (!data || Object.keys(data).length === 0) {
-        throw new Error('Empty response');
-      }
-      setAboutData(data);
-    } catch (err) {
-      console.error('Failed to load about page:', err);
-      setAboutData(DEFAULT_ABOUT_DATA);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadAbout();
-  }, [loadAbout]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="text-center space-y-6">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-          </div>
-          <p className="font-body-md text-on-surface-variant">Loading About Us...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const displayData = aboutData || DEFAULT_ABOUT_DATA;
+  const { data: aboutData } = usePublicData('/about');
+  const displayData = aboutData && Object.keys(aboutData).length ? aboutData : DEFAULT_ABOUT_DATA;
 
   return (
     <div className="w-full mt-24">

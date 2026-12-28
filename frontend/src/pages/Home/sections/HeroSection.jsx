@@ -1,4 +1,5 @@
 import React from 'react';
+import siteImage from '../../../utils/siteImage';
 import { motion } from 'framer-motion';
 
 const HeroSection = ({ config = {}, metrics = {} }) => {
@@ -23,7 +24,7 @@ const HeroSection = ({ config = {}, metrics = {} }) => {
   return (
     <header className="relative min-h-screen flex items-center pt-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url('${bgUrl}')` }}></div>
+        <img className="w-full h-full object-cover" src={siteImage(bgUrl)} alt="" fetchPriority="high" />
         <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
       </div>
       <div className="relative z-10 max-w-container-max-width mx-auto px-grid-margin-desktop grid grid-cols-12 gap-grid-gutter w-full">
@@ -55,11 +56,11 @@ const HeroSection = ({ config = {}, metrics = {} }) => {
               <div className="h-px w-full bg-primary/10"></div>
             </div>
             <div>
-              <span class="block font-headline-lg text-headline-lg text-primary tracking-tighter">{tonsProcessed}</span>
+              <span className="block font-headline-lg text-headline-lg text-primary tracking-tighter">{tonsProcessed}</span>
               <span className="font-body-md text-on-surface-variant">Tons of Waste Processed</span>
             </div>
             <div>
-              <span class="block font-headline-lg text-headline-lg text-tertiary tracking-tighter">{co2Offset}</span>
+              <span className="block font-headline-lg text-headline-lg text-tertiary tracking-tighter">{co2Offset}</span>
               <span className="font-body-md text-on-surface-variant">CO2 Emission Reduced</span>
             </div>
             <div className="pt-4 flex items-center text-primary space-x-2">

@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteLink from '../layout/RouteLink';
 import { motion } from 'framer-motion';
 
 const IndustriesCTA = ({ config = {} }) => {
@@ -46,18 +47,18 @@ const IndustriesCTA = ({ config = {} }) => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-col md:flex-row gap-6 justify-center items-center"
         >
-          <a 
+          <RouteLink
             href={button1Link}
             className="bg-tertiary-container text-on-tertiary-fixed px-12 py-5 rounded-full font-label-caps text-lg transition-all duration-300 hover:scale-105 active:scale-95 text-center font-bold tracking-wider"
           >
             {button1Text}
-          </a>
-          <a 
+          </RouteLink>
+          <RouteLink
             href={button2Link}
             className="border border-white/20 text-white px-12 py-5 rounded-full font-label-caps text-lg backdrop-blur-md hover:bg-white/10 transition-colors duration-300 text-center font-bold tracking-wider"
           >
             {button2Text}
-          </a>
+          </RouteLink>
         </motion.div>
       </div>
     </section>

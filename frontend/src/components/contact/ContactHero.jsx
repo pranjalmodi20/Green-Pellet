@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { fadeUp, staggerContainer } from '../../utils/motionVariants';
+import { heroEnter, heroStagger } from '../../utils/motionVariants';
 
 const ContactHero = ({ hero }) => {
   if (!hero) return null;
@@ -11,12 +11,12 @@ const ContactHero = ({ hero }) => {
     <section className="max-w-container-max-width mx-auto px-grid-margin-desktop pb-section-gap-desktop pt-32">
       <motion.div
         className="grid grid-cols-12 gap-grid-gutter items-end"
-        initial="hidden"
+        initial="enter"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
-        variants={staggerContainer}
+        variants={heroStagger}
       >
-        <motion.div className="col-span-12 lg:col-span-8" variants={fadeUp} transition={{ duration: 0.8 }}>
+        <motion.div className="col-span-12 lg:col-span-8" variants={heroEnter} transition={{ duration: 0.8 }}>
           <span className="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em] mb-4 block">
             {badge}
           </span>
@@ -28,7 +28,7 @@ const ContactHero = ({ hero }) => {
             {titleEnd}
           </h1>
         </motion.div>
-        <motion.div className="col-span-12 lg:col-span-4 pb-4" variants={fadeUp} transition={{ duration: 0.8, delay: 0.2 }}>
+        <motion.div className="col-span-12 lg:col-span-4 pb-4" variants={heroEnter} transition={{ duration: 0.8, delay: 0.2 }}>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
             {subtitle}
           </p>

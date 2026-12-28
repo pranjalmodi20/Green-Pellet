@@ -11,7 +11,7 @@ const BlogsHero = ({ blog }) => {
     <section className="max-w-container-max-width mx-auto px-grid-margin-desktop mb-section-gap-desktop">
       <motion.div
         onClick={() => navigate(`/blogs/${blog.slug}`)}
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
         className="relative w-full aspect-[21/9] rounded-[48px] overflow-hidden group cursor-pointer"

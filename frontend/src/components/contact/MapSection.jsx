@@ -33,7 +33,7 @@ const MapSection = ({ mapConfig }) => {
             title="Google Maps Location"
           ></iframe>
         ) : (
-          <img
+          <img loading="lazy" decoding="async"
             className="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-1000 scale-105 group-hover:scale-100"
             alt={title || 'Location Map'}
             src={image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuCT6dXQGykvWPYtgA2cLDByeVK1Oao7jD2G9pc8k_sIrGwhEzxcPxP_cSIJWgMmxx5bArLBnMi15YSuICGVY5cnP3KlXwFDPSVGl55He7X20qbbx0P5-AHHj2AVsK2vDf6VQRHjJwIy116OQSxkhVpfMIuN5ejWSgfkHXeOKpHJHiW0kVbJh3k2UKq7OU7pfgz-TsrFymaxB-2fd7bDAtRuU913GJbh53xSi7PhFuJuHUIEYXyPUITGUMo4x8MBrZ76yIW225zjxM4'}

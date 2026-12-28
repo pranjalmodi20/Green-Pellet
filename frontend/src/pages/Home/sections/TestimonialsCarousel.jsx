@@ -74,7 +74,7 @@ const TestimonialsCarousel = ({ testimonials = [] }) => {
               <p className="font-body-lg text-on-surface text-xl leading-relaxed mb-8">"{item.quote || item.content}"</p>
               <div className="flex items-center space-x-4">
                 <div className="w-14 h-14 rounded-full bg-primary/10 overflow-hidden">
-                  <img className="w-full h-full object-cover" src={item.avatar || item.image} alt={item.name} />
+                  <img loading="lazy" decoding="async" className="w-full h-full object-cover" src={item.avatar || item.image} alt={item.name} />
                 </div>
                 <div>
                   <span className="block font-label-caps text-label-caps text-primary">{item.name}</span>

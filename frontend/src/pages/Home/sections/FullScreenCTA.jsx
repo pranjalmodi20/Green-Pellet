@@ -1,4 +1,5 @@
 import React from 'react';
+import LazyBackground from '../../../components/common/LazyBackground';
 
 const FullScreenCTA = ({ config = {} }) => {
   const title = config.ctaTitle || 'Join the Clean Energy Revolution';
@@ -10,10 +11,8 @@ const FullScreenCTA = ({ config = {} }) => {
   return (
     <section className="relative min-h-[80vh] flex items-center overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div 
-          className="w-full h-full bg-cover bg-center parallax-bg" 
-          style={{ backgroundImage: `url('${bgImage}')` }}
-        ></div>
+        <LazyBackground
+          className="w-full h-full bg-cover bg-center parallax-bg" src={bgImage} />
         <div className="absolute inset-0 bg-primary/60 backdrop-blur-sm"></div>
       </div>
       <div className="relative z-10 max-w-container-max-width mx-auto px-grid-margin-desktop text-center w-full">

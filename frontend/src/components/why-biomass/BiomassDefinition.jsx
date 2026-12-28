@@ -19,7 +19,7 @@ const BiomassDefinition = ({ definition }) => {
         {/* Left Side: Image & Glass Card */}
         <div className="col-span-12 md:col-span-5 order-2 md:order-1 mt-8 md:mt-0">
           <div className="relative rounded-[48px] overflow-hidden aspect-[4/5] shadow-2xl group">
-            <img
+            <img loading="lazy" decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               src={image}
               alt="Organic moss growth representing renewable energy cycle"

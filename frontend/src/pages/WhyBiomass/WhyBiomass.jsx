@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import WhyBiomassHero from '../../components/why-biomass/WhyBiomassHero';
 import BiomassDefinition from '../../components/why-biomass/BiomassDefinition';
 import ComparisonSection from '../../components/why-biomass/ComparisonSection';
 import IndustryBenefits from '../../components/why-biomass/IndustryBenefits';
 import WhyBiomassCTA from '../../components/why-biomass/WhyBiomassCTA';
-import { fetchWhyBiomassPage } from '../../services/whyBiomassService';
+import usePublicData from '../../hooks/usePublicData';
 
 const DEFAULT_WHY_BIOMASS_DATA = {
   hero: {
@@ -102,44 +102,8 @@ const DEFAULT_WHY_BIOMASS_DATA = {
 };
 
 const WhyBiomass = () => {
-  const [pageData, setPageData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const loadWhyBiomass = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchWhyBiomassPage();
-      if (!data || Object.keys(data).length === 0) {
-        throw new Error('Empty response');
-      }
-      setPageData(data);
-    } catch (err) {
-      console.error('Failed to load Why Biomass page:', err);
-      setPageData(DEFAULT_WHY_BIOMASS_DATA);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadWhyBiomass();
-  }, [loadWhyBiomass]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="text-center space-y-6">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-          </div>
-          <p className="font-body-md text-on-surface-variant">Loading Why Biomass...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const displayData = pageData || DEFAULT_WHY_BIOMASS_DATA;
+  const { data: pageData } = usePublicData('/why-biomass');
+  const displayData = pageData && Object.keys(pageData).length ? pageData : DEFAULT_WHY_BIOMASS_DATA;
 
   return (
     <div className="w-full mt-24">

@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import ProductsHero from '../../components/products/ProductsHero';
 import ProductGrid from '../../components/products/ProductGrid';
 import ProductComparison from '../../components/products/ProductComparison';
 import ProductCTA from '../../components/products/ProductCTA';
-import { fetchProductsConfig, fetchProducts } from '../../services/productService';
+import usePublicData from '../../hooks/usePublicData';
 
 const DEFAULT_PRODUCTS_CONFIG = {
   hero: {
@@ -182,48 +182,10 @@ const DEFAULT_PRODUCTS = [
 ];
 
 const Products = () => {
-  const [config, setConfig] = useState(null);
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadPageData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const [configData, productsData] = await Promise.all([
-        fetchProductsConfig(),
-        fetchProducts()
-      ]);
-      setConfig(configData);
-      setProducts(productsData.length > 0 ? productsData : DEFAULT_PRODUCTS);
-    } catch (err) {
-      console.error('Failed to load Our Products data:', err);
-      setConfig(DEFAULT_PRODUCTS_CONFIG);
-      setProducts(DEFAULT_PRODUCTS);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadPageData();
-  }, [loadPageData]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="text-center space-y-6">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-          </div>
-          <p className="font-body-md text-on-surface-variant">Loading Our Products...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const displayConfig = config || DEFAULT_PRODUCTS_CONFIG;
-  const displayProducts = products.length > 0 ? products : DEFAULT_PRODUCTS;
+  const { data: config } = usePublicData('/products/config');
+  const { data: products } = usePublicData('/products');
+  const displayProducts = products?.length ? products : DEFAULT_PRODUCTS;
+  const displayConfig = config && Object.keys(config).length ? config : DEFAULT_PRODUCTS_CONFIG;
 
   return (
     <div className="w-full mt-24">

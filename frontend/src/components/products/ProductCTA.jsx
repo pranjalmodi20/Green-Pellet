@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteLink from '../layout/RouteLink';
 import { motion } from 'framer-motion';
 import { sectionReveal, viewportOnce } from '../../utils/motionVariants';
 
@@ -33,18 +34,18 @@ const ProductCTA = ({ config }) => {
             {subtitle}
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
+            <RouteLink
               href={button1Link}
               className="bg-tertiary-container text-on-tertiary-container px-10 md:px-12 py-5 rounded-full font-label-caps text-label-caps hover:scale-105 transition-transform text-center"
             >
               {button1Text}
-            </a>
-            <a
+            </RouteLink>
+            <RouteLink
               href={button2Link}
               className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 md:px-12 py-5 rounded-full font-label-caps text-label-caps hover:bg-white/20 transition-all text-center"
             >
               {button2Text}
-            </a>
+            </RouteLink>
           </div>
         </div>
       </motion.div>

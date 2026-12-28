@@ -1,4 +1,5 @@
 import React from 'react';
+import siteImage from '../../../utils/siteImage';
 import { motion } from 'framer-motion';
 
 const ProductShowcase = ({ products = [] }) => {
@@ -47,9 +48,9 @@ const ProductShowcase = ({ products = [] }) => {
                 transition={{ duration: 0.3, ease: 'easeOut' }}
                 className="rounded-[48px] overflow-hidden aspect-[4/5] relative mb-8"
               >
-                <img 
+                <img loading="lazy" decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000" 
-                  src={product.image} 
+                  src={siteImage(product.image)}
                   alt={product.title}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>

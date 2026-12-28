@@ -48,7 +48,7 @@ const IndustriesGrid = ({ industries = [] }) => {
         <div className="grid grid-cols-12 lg:grid-rows-2 gap-grid-gutter h-auto lg:h-[800px]">
           {/* Main Bento Item */}
           <div className="col-span-12 lg:col-span-7 row-span-1 lg:row-span-2 min-h-[350px] lg:min-h-0 glass-panel rounded-[48px] overflow-hidden relative group">
-            <img 
+            <img loading="lazy" decoding="async"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" 
               src={heroTile.image} 
               alt={heroTile.title}
@@ -60,7 +60,7 @@ const IndustriesGrid = ({ industries = [] }) => {
           </div>
           {/* Secondary Bento Item */}
           <div className="col-span-12 lg:col-span-5 row-span-1 min-h-[250px] lg:min-h-0 glass-panel rounded-[48px] overflow-hidden relative group">
-            <img 
+            <img loading="lazy" decoding="async"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" 
               src={mediumTile.image} 
               alt={mediumTile.title}

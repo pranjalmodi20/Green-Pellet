@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import RouteLink from './RouteLink';
 import { subscribeToNewsletter } from '../../services/api';
 
 const Footer = () => {
@@ -28,9 +28,9 @@ const Footer = () => {
     <footer className="w-full pt-section-gap-desktop pb-10 bg-primary dark:bg-primary text-on-primary">
       <div className="grid grid-cols-12 gap-grid-gutter max-w-container-max-width mx-auto px-grid-margin-desktop mb-20">
         <div className="col-span-12 lg:col-span-4 space-y-8">
-          <Link to="/" className="font-headline-lg text-2xl md:text-headline-lg text-white block">
+          <RouteLink to="/" className="font-headline-lg text-2xl md:text-headline-lg text-white block">
             Green Pellets India
-          </Link>
+          </RouteLink>
           <p className="font-body-md text-on-primary/70 max-w-xs">
             India's leading biomass fuel engineers. Bridging the gap between agricultural waste and industrial energy needs.
           </p>
@@ -46,22 +46,22 @@ const Footer = () => {
         <div className="col-span-6 md:col-span-3 lg:col-span-2 space-y-6">
           <h4 className="font-label-caps text-label-caps text-white uppercase opacity-50">Sitemap</h4>
           <ul className="space-y-4">
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/">Home</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/about">About Us</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/why-biomass">Why Biomass</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/industries">Impact</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/blogs">Blogs</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/contact">Contact</Link></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/">Home</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/about">About Us</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/why-biomass">Why Biomass</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/industries">Impact</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/blogs">Blogs</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/contact">Contact</RouteLink></li>
           </ul>
 
         </div>
         <div className="col-span-6 md:col-span-3 lg:col-span-2 space-y-6">
           <h4 className="font-label-caps text-label-caps text-white uppercase opacity-50">Products</h4>
           <ul className="space-y-4">
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Pine Pellets</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Industrial Blend</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Rice Briquettes</Link></li>
-            <li><Link className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Custom Mix</Link></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Pine Pellets</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Industrial Blend</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Rice Briquettes</RouteLink></li>
+            <li><RouteLink className="font-body-md text-on-primary/70 hover:text-tertiary-fixed-dim transition-all block" to="/products">Custom Mix</RouteLink></li>
           </ul>
         </div>
         <div className="col-span-12 md:col-span-6 lg:col-span-4 space-y-6">

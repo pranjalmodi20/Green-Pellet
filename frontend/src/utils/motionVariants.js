@@ -26,3 +26,8 @@ export const sectionReveal = {
 };
 
 export const viewportOnce = { once: true, amount: 0.1 };
+
+// Keep above-the-fold text and images visible before JavaScript runs.
+export const heroEnter = { ...fadeUp, enter: { y: 40 } };
+export const heroStagger = { ...staggerContainer, enter: { opacity: 1 } };
+export const heroReveal = { ...sectionReveal, enter: { y: 30 } };
