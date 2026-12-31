@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import api from '../services/api';
 
 const FRESH_FOR = 60_000;
+const RETRY_AFTER = 10_000;
 const MAX_ENTRIES = 80;
 const pending = { data: undefined, loading: true, error: null };
 const disabled = { ...pending, loading: false };
@@ -22,6 +23,7 @@ function load(url, maxAge) {
   if (existing?.request || (existing?.snapshot.data !== undefined && Date.now() - existing.updatedAt < maxAge)) {
     return;
   }
+  if (existing?.retryAt > Date.now()) return;
 
   const entry = {
     snapshot: existing?.snapshot.data === undefined ? pending : existing.snapshot,
@@ -37,6 +39,7 @@ function load(url, maxAge) {
     })
     .catch(error => {
       entry.snapshot = { data: entry.snapshot.data, loading: false, error };
+      entry.retryAt = Date.now() + RETRY_AFTER;
     })
     .finally(() => {
       entry.request = null;

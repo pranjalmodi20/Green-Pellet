@@ -1,5 +1,6 @@
 import React from 'react';
 import siteImage from '../../utils/siteImage';
+import LazyBackground from '../common/LazyBackground';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
@@ -38,9 +39,9 @@ const IndustryGrid = ({ industries = [] }) => {
           transition={{ duration: 0.8 }}
           className="col-span-12 lg:col-span-8 group cursor-pointer relative rounded-[48px] overflow-hidden h-[600px] ambient-glow transition-all duration-500"
         >
-          <div 
+          <LazyBackground
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" 
-            style={{ backgroundImage: `url('${foodInd.featuredImage || foodInd.image || fallbackImages.food}')` }}
+            src={foodInd.featuredImage || foodInd.image || fallbackImages.food}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/20 to-transparent"></div>
           <div className="absolute bottom-12 left-12 max-w-lg glass-panel p-10 rounded-[32px]">

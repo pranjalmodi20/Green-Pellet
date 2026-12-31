@@ -10,6 +10,8 @@ const LeaderCard = ({ member }) => {
       className="group relative aspect-[4/5] rounded-[48px] overflow-hidden"
     >
       <motion.img
+        loading="lazy"
+        decoding="async"
         whileHover={{ scale: 1.2 }}
         whileTap={{ scale: 0.8 }}
         transition={{ duration: 0.7 }}

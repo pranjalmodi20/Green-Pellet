@@ -48,9 +48,34 @@ export function loadRoute(pathname) {
   return entry?.load();
 }
 
-export function prefetchRoute(to) {
+function canPrefetch() {
   const connection = navigator.connection;
-  if (connection?.saveData || connection?.effectiveType?.endsWith('2g')) return;
+  return !connection?.saveData && !connection?.effectiveType?.endsWith('2g');
+}
+
+export function prefetchRoute(to) {
+  if (!canPrefetch()) return;
   const pathname = to.split(/[?#]/, 1)[0];
   findPublicRoute(pathname)?.load().catch(() => {});
+}
+
+export function prefetchPublicRoutesWhenIdle() {
+  if (!window.requestIdleCallback || !canPrefetch() || navigator.connection?.effectiveType === '3g') return;
+
+  const remaining = publicRoutes.filter(entry => !entry.path.includes(':') && !entry.Component);
+  let cancelled = false;
+  let idleCallback;
+
+  function scheduleNext() {
+    if (cancelled || !remaining.length || !canPrefetch()) return;
+    idleCallback = window.requestIdleCallback(() => {
+      remaining.shift().load().catch(() => {}).finally(scheduleNext);
+    });
+  }
+
+  scheduleNext();
+  return () => {
+    cancelled = true;
+    window.cancelIdleCallback(idleCallback);
+  };
 }
